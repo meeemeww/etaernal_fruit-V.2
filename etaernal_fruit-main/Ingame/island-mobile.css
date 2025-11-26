@@ -1,0 +1,215 @@
+/* Responsive CSS for All Screen Sizes */
+
+/* Touch improvements for all interactive elements */
+.back-button,
+.ore {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.back-button:active,
+.ore:active {
+    transform: scale(1.1);
+}
+
+.ore img {
+    pointer-events: none;
+}
+
+/* Large Desktop Monitors (27" and above - typically 2560px+) */
+@media (min-width: 2560px) {
+    .back-button {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+        top: 30px;
+        left: 30px;
+    }
+
+    .ore {
+        width: 140px;
+        height: 140px;
+    }
+
+    /* Maintain proportional positioning */
+    #ore-1 {
+        bottom: 35%;
+        left: 15%;
+    }
+
+    #ore-2 {
+        bottom: 32%;
+        left: 42%;
+    }
+
+    #ore-3 {
+        bottom: 35%;
+        right: 18%;
+    }
+}
+
+/* Standard Desktop Monitors (24" - typically 1920px-2559px) */
+@media (min-width: 1920px) and (max-width: 2559px) {
+    .back-button {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+        top: 25px;
+        left: 25px;
+    }
+
+    .ore {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Maintain proportional positioning */
+    #ore-1 {
+        bottom: 33%;
+        left: 14%;
+    }
+
+    #ore-2 {
+        bottom: 30%;
+        left: 40%;
+    }
+
+    #ore-3 {
+        bottom: 33%;
+        right: 17%;
+    }
+}
+
+/* Desktop (15.6" Laptops and smaller desktops - 1366px-1919px) */
+@media (min-width: 1366px) and (max-width: 1919px) {
+    .back-button {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .ore {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Small Laptops (1025px-1365px) */
+@media (min-width: 1025px) and (max-width: 1365px) {
+    .back-button {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+    .ore {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+/* Tablet (iPad) */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .back-button {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+    .ore {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+/* Mobile - Tablet (Portrait) */
+@media (max-width: 768px) {
+    .back-button {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        top: 15px;
+        left: 15px;
+    }
+
+    .ore {
+        width: 70px;
+        height: 70px;
+    }
+
+    /* Adjust ore positions for smaller screens */
+    #ore-1 {
+        bottom: 28%;
+        left: 10%;
+    }
+
+    #ore-2 {
+        bottom: 25%;
+        left: 35%;
+    }
+
+    #ore-3 {
+        bottom: 28%;
+        right: 12%;
+    }
+}
+
+/* Mobile (Small screens) */
+@media (max-width: 480px) {
+    .back-button {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .ore {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Further adjust ore positions for very small screens */
+    #ore-1 {
+        bottom: 25%;
+        left: 8%;
+    }
+
+    #ore-2 {
+        bottom: 22%;
+        left: 37%;
+    }
+
+    #ore-3 {
+        bottom: 25%;
+        right: 10%;
+    }
+}
+
+/* Landscape mode adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    .back-button {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        top: 8px;
+        left: 8px;
+    }
+
+    .ore {
+        width: 55px;
+        height: 55px;
+    }
+
+    #ore-1 {
+        bottom: 20%;
+    }
+
+    #ore-2 {
+        bottom: 18%;
+    }
+
+    #ore-3 {
+        bottom: 20%;
+    }
+}

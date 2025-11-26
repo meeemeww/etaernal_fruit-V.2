@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Fire Island - Eternal Fruit</title>
+    <link rel="stylesheet" href="island-mobile.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+
+        #island-container {
+            width: 100vw;
+            height: 100vh;
+            background: url('../image/Fire_Background.PNG') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-button {
+            position: absolute;
+            top: clamp(0.625rem, 2vh, 1.875rem);
+            left: clamp(0.625rem, 2vw, 1.875rem);
+            width: clamp(2.813rem, 4vw, 5rem);
+            height: clamp(2.813rem, 4vw, 5rem);
+            background: rgba(255, 255, 255, 0.9);
+            border: 0.188rem solid #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: clamp(1.125rem, 1.5vw, 2rem);
+            color: #000000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .ore {
+            position: absolute;
+            width: clamp(3.75rem, 7vw, 8.75rem);
+            height: clamp(3.75rem, 7vw, 8.75rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0.188rem 0.188rem 0.625rem rgba(255, 69, 0, 0.8));
+        }
+
+        .ore:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0.313rem 0.313rem 0.938rem rgba(255, 69, 0, 1));
+        }
+
+        .ore img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        #ore-fire-1 {
+            bottom: 30%;
+            left: 15%;
+        }
+
+        #ore-fire-2 {
+            bottom: 25%;
+            right: 20%;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-0.625rem);
+            }
+        }
+
+        .ore {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .collected {
+            animation: collect 0.5s ease-out forwards;
+        }
+
+        @keyframes collect {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="island-container">
+        <div class="back-button" onclick="goBack()">
+            ←
+        </div>
+
+        <div class="ore" id="ore-fire-1" onclick="collectOreWithFruit(this, 'Fire')">
+            <img src="../image/2d-fire-element.png" alt="Fire Ore">
+        </div>
+
+        <div class="ore" id="ore-fire-2" onclick="collectOreWithFruit(this, 'Fire')">
+            <img src="../image/2d-fire-element.png" alt="Fire Ore">
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        const ISLAND_NAME = 'FireIsland';
+
+        function goBack() {
+            window.location.href = '../game.html';
+        }
+
+        function collectOreWithFruit(oreElement, oreType) {
+            const oreId = oreElement.id;
+            const storageKey = `collected_${ISLAND_NAME}_${oreType.toLowerCase()}_ores`;
+            
+            let collectedOres = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            
+            if (collectedOres.includes(oreId)) {
+                alert(`คุณเก็บ ${oreType} ore นี้ไปแล้ว!`);
+                return;
+            }
+
+            if (oreType === 'Fire') {
+                addFruit('Fire', 1);
+                alert('คุณได้รับ Fire Fruit +1!');
+            }
+
+            collectedOres.push(oreId);
+            localStorage.setItem(storageKey, JSON.stringify(collectedOres));
+
+            oreElement.classList.add('collected');
+            setTimeout(() => {
+                oreElement.style.display = 'none';
+            }, 500);
+        }
+
+        function hideCollectedOresForCurrentPage() {
+            const collectedOres = JSON.parse(localStorage.getItem(`collected_${ISLAND_NAME}_fire_ores`) || '[]');
+            collectedOres.forEach(oreId => {
+                const oreElement = document.getElementById(oreId);
+                if (oreElement) {
+                    oreElement.style.display = 'none';
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', hideCollectedOresForCurrentPage);
+    </script>
+</body>
+
+</html>

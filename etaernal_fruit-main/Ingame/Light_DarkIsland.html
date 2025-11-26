@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Light & Dark Island - Eternal Fruit</title>
+    <link rel="stylesheet" href="island-mobile.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+
+        #island-container {
+            width: 100vw;
+            height: 100vh;
+            background: url('../image/Light_Dark_Background.PNG') center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Back button */
+        .back-button {
+            position: absolute;
+            top: clamp(0.625rem, 2vh, 1.875rem);
+            left: clamp(0.625rem, 2vw, 1.875rem);
+            width: clamp(2.813rem, 4vw, 5rem);
+            height: clamp(2.813rem, 4vw, 5rem);
+            background: rgba(255, 255, 255, 0.9);
+            border: 0.188rem solid #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: clamp(1.125rem, 1.5vw, 2rem);
+            color: #000000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        /* Ore styling */
+        .ore {
+            position: absolute;
+            width: clamp(3.75rem, 7vw, 8.75rem);
+            height: clamp(3.75rem, 7vw, 8.75rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ore.light {
+            filter: drop-shadow(0.188rem 0.188rem 0.625rem rgba(255, 215, 0, 0.8));
+        }
+
+        .ore.dark {
+            filter: drop-shadow(0.188rem 0.188rem 0.625rem rgba(138, 43, 226, 0.8));
+        }
+
+        .ore:hover {
+            transform: scale(1.2);
+        }
+
+        .ore.light:hover {
+            filter: drop-shadow(0.313rem 0.313rem 0.938rem rgba(255, 215, 0, 1));
+        }
+
+        .ore.dark:hover {
+            filter: drop-shadow(0.313rem 0.313rem 0.938rem rgba(138, 43, 226, 1));
+        }
+
+        .ore img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Ore positions based on the image - Light side (left) */
+        #ore-light-1 {
+            bottom: 32%;
+            left: 8%;
+        }
+
+        #ore-light-2 {
+            bottom: 25%;
+            left: 20%;
+        }
+
+        /* Dark side (right) */
+        #ore-dark-1 {
+            bottom: 28%;
+            right: 25%;
+        }
+
+        #ore-dark-2 {
+            bottom: 22%;
+            right: 12%;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-0.625rem);
+            }
+        }
+
+        @keyframes light-pulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0.188rem 0.188rem 0.625rem rgba(255, 215, 0, 0.8));
+            }
+
+            50% {
+                filter: drop-shadow(0.313rem 0.313rem 1.25rem rgba(255, 255, 255, 1));
+            }
+        }
+
+        @keyframes dark-pulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0.188rem 0.188rem 0.625rem rgba(138, 43, 226, 0.8));
+            }
+
+            50% {
+                filter: drop-shadow(0.313rem 0.313rem 1.25rem rgba(75, 0, 130, 1));
+            }
+        }
+
+        .ore.light {
+            animation: float 3s ease-in-out infinite, light-pulse 2s ease-in-out infinite;
+        }
+
+        .ore.dark {
+            animation: float 3s ease-in-out infinite, dark-pulse 2s ease-in-out infinite;
+        }
+
+        #ore-light-2,
+        #ore-dark-1 {
+            animation-delay: 0.5s;
+        }
+
+        .collected {
+            animation: collect 0.5s ease-out forwards;
+        }
+
+        @keyframes collect {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="island-container">
+        <!-- Back button -->
+        <div class="back-button" onclick="goBack()">
+            ←
+        </div>
+
+        <!-- Light Ores (left side) -->
+        <div class="ore light" id="ore-light-1" onclick="collectOreWithFruit(this, 'Light')">
+            <img src="../image/2d-gold-element.png" alt="Light Ore">
+        </div>
+
+        <div class="ore light" id="ore-light-2" onclick="collectOreWithFruit(this, 'Light')">
+            <img src="../image/2d-gold-element.png" alt="Light Ore">
+        </div>
+
+        <!-- Dark Ores (right side) -->
+        <div class="ore dark" id="ore-dark-1" onclick="collectOreWithFruit(this, 'Dark')">
+            <img src="../image/2d-black-element.png" alt="Dark Ore">
+        </div>
+
+        <div class="ore dark" id="ore-dark-2" onclick="collectOreWithFruit(this, 'Dark')">
+            <img src="../image/2d-black-element.png" alt="Dark Ore">
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        const ISLAND_NAME = 'LightDarkIsland'; // ชื่อเกาะนี้
+
+        function goBack() {
+            window.location.href = '../game.html';
+        }
+
+        // แก้ไขฟังก์ชันเก็บ ore ให้แยกตามเกาะและประเภท
+        function collectOreWithFruit(oreElement, oreType) {
+            const oreId = oreElement.id;
+            const storageKey = `collected_${ISLAND_NAME}_${oreType.toLowerCase()}_ores`; // เพิ่มชื่อเกาะใน key
+
+            // ดึงข้อมูล ore ที่เก็บไปแล้วตามเกาะและประเภท
+            let collectedOres = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+            // เช็คว่า ore นี้เก็บไปแล้วหรือยัง
+            if (collectedOres.includes(oreId)) {
+                alert(`คุณเก็บ ${oreType} ore นี้ไปแล้ว!`);
+                return;
+            }
+
+            // เพิ่มผลไม้ตามประเภท ore
+            if (oreType === 'Light') {
+                addFruit('Light', 1);
+                alert('คุณได้รับ Light Fruit +1!');
+            } else if (oreType === 'Dark') {
+                addFruit('Dark', 1);
+                alert('คุณได้รับ Dark Fruit +1!');
+            }
+
+            // บันทึก ore ที่เก็บแล้ว
+            collectedOres.push(oreId);
+            localStorage.setItem(storageKey, JSON.stringify(collectedOres));
+
+            // ซ่อน ore
+            oreElement.classList.add('collected');
+            setTimeout(() => {
+                oreElement.style.display = 'none';
+            }, 500);
+        }
+
+        // ฟังก์ชันซ่อน ore ที่เก็บไปแล้วในเกาะนี้เท่านั้น
+        function hideCollectedOresForCurrentPage() {
+            // ซ่อน Light ores ของเกาะนี้
+            const collectedLightOres = JSON.parse(localStorage.getItem(`collected_${ISLAND_NAME}_light_ores`) || '[]');
+            collectedLightOres.forEach(oreId => {
+                const oreElement = document.getElementById(oreId);
+                if (oreElement) {
+                    oreElement.style.display = 'none';
+                }
+            });
+
+            // ซ่อน Dark ores ของเกาะนี้
+            const collectedDarkOres = JSON.parse(localStorage.getItem(`collected_${ISLAND_NAME}_dark_ores`) || '[]');
+            collectedDarkOres.forEach(oreId => {
+                const oreElement = document.getElementById(oreId);
+                if (oreElement) {
+                    oreElement.style.display = 'none';
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', hideCollectedOresForCurrentPage);
+    </script>
+</body>
+
+</html>
